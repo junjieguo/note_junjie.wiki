@@ -1,0 +1,417 @@
+第1章 转换
+
+工作区---------->暂存区----------------->本地版本库--------->远程版本库
+      	add       	  commit            	push
+
+远程版本库------------------>本地版本库
+          	fetch/clone
+
+远程版本库-------------->工作区（当前分支）
+           	pull
+
+本地版本库--------------->工作区
+            checkout
+
+第2章 配置项
+2.1 必配项
+# 全局设置用户名
+git config --global user.name "your name"
+
+# 全局设置邮箱
+git config --global user.email xxxxxxxxx@qq.com
+
+# 修改git全局配置，上传代码到仓库时统一将换行符改为LF（windows下设置）
+git config --global core.autocrlf input
+git config --global core.safecrlf true
+
+2.2 选配项
+# 配置命令自动着色
+git config --global color.ui true                         
+git config --global color.status auto
+git config --global color.diff auto
+git config --global color.branch auto
+git config --global color.interactive auto
+
+
+git config --global --list
+
+
+第3章 初始化git仓库
+这里有两种方式，一种是新建一个本地版本库，然后手动连接远程版本库，还一种是直接获取远程版本到本地。
+3.1 新建本地仓库，并与远程版本库进行连接
+# 创建目录
+mkdir hub && cd hub
+
+# 初始化git仓库
+git init
+
+# 关联远程版本库，并取名为origin
+git remote add origin git@github.com:github/hub.git 
+
+# 获取名为origin的远程版本库的提交信息到本地版本库
+git pull origin master 
+
+3.2 获取远程的版本库到本地
+# 该命令相当于上面三步的缩写
+git clone git@github.com:github/hub.git 
+
+第4章 常用操作
+4.1 status
+查看当前版本状态（是否修改）
+git status
+4.2 add
+add用于将工作区的文件添加到暂存区。
+
+# 将一个修改后的文件添加到暂存区
+git add readme.md
+
+# 添加所有修改、删除或新建的文件到暂存区
+git add .   或者  git add -A
+
+# 添加所有以js结尾的文件到暂存区
+git add *.js
+
+# 添加所有修改、删除或新建的文件到暂存区， 除了.开头的文件，比如 .gitignore
+git add *
+
+# 如果再次修改了在暂存区中的文件，可以通过该命令进行更新，git add --update 的缩写
+git add -u
+
+4.3 commit
+commit用于将暂存区的文件提交到本地版本库。
+
+# 提交暂存区的代码到版本库，并用-m参数添加注释（强烈建议加注释）
+git commit -m 'commit message'
+
+# 如果你重新编辑了一些文件，添加到暂存区，想把这些修改合并到上一次提交，然后会出现一个编辑框，让你修改上次的提交信息
+git commit –amend
+
+# 如果不想修改上次的提交信息
+git commit --amend --no-edit
+
+# 将add和commit合为一步
+git commit -am 'xxx'
+
+4.4 删除文件
+用 rm 来删除文件，仅仅是删除了物理文件，没有将其从 git 的记录中剔除。而用 rm 命令直接删除的文件，单纯执行 git commit -m "abc" 提交时，则不会将删除该文件的操作提交上去，需要在执行commit的时候，多加一个-a参数，即rm删除后，需要使用git commit -am "abc"提交才会将删除文件的操作提交上去。
+
+git rm 删除过的文件，执行 git commit -m "abc" 提交时，会自动将删除该文件的操作提交上去。当我们需要删除暂存区或分支上的文件, 同时工作区也不需要这个文件了, 可以使用
+git rm file_path
+git commit -m 'delete somefile'
+git push
+
+# 递归删除
+git rm -r *
+
+当我们需要删除暂存区或分支上的文件, 但本地又需要使用, 只是不希望这个文件被版本控制, 可以使用
+git rm --cached file_path
+git commit -m 'delete remote somefile'
+git push
+
+4.5 pull
+同步远程版本库到本地版本库
+
+# 将名为origin的远程版本库的master分支同步到本地的当前分支
+git pull origin master
+
+# git pull命令其实是如下两个命令的简写
+git fetch origin master
+git merge origin/master
+
+4.6 push
+git将本地版本库同步到远程版本库使用push命令，但是每次都需要指定同步给哪个版本库的哪一个分支。这时，你可以使用-u参数将本地版本库与远程版本库绑定，以后提交就不需要指定，默认提交到那个版本库。
+
+# 将本地的提交同步给远程版本库
+git push origin master
+
+# 绑定默认提交的远程版本库
+git push -u origin master
+# 下次提交只需要使用git push就可以了
+git push
+
+# 删除远程仓库的分支，origin是你的remote名，deleted_branch是你删掉的分支
+git push origin :deleted_branch
+
+# 把所有tag推送到远程仓库
+git push --tags
+
+4.7 fetch
+# 获取所有远程分支（不更新本地分支，另需merge）
+git fetch
+
+# 获取所有原创分支并清除服务器上已删掉的分支
+git fetch --prune
+
+# 获取远程分支master并merge到当前分支
+git pull origin master
+
+4.8 log
+# 显示提交日志
+git log
+
+# 显示1行日志， -n为n行
+git log -1
+git log -5
+
+# 显示提交日志及相关变动文件
+git log --stat
+git log -p -m
+
+4.9 show
+# 显示某个提交的详细内容
+git show dfb02e6e4f2f7b573337763e5c0013802e392818 
+
+# 可只用commitid的前几位
+git show dfb02
+
+# 显示HEAD提交日志
+git show HEAD
+
+# 显示HEAD的父（上一个版本）的提交日志 ^^为上两个版本 ^5为上5个版本
+git show HEAD^
+
+4.10 tag
+# 显示已存在的tag
+git tag
+
+# 增加v2.0的tag
+git tag -a v2.0 -m 'xxx'
+
+# 显示v2.0的日志及详细内容
+git show v2.0
+
+# 显示v2.0的日志
+git log v2.0
+
+4.11 diff
+# 显示所有未添加至index的变更
+git diff
+
+# 显示所有已添加index但还未commit的变更
+git diff --cached
+
+# 比较与上一个版本的差异
+git diff HEAD^
+
+# 比较与HEAD版本lib目录的差异
+git diff HEAD -- ./lib
+
+# 比较远程分支master上有本地分支master上没有的
+git diff origin/master..master
+
+# 只显示差异的文件，不显示具体内容
+git diff origin/master..master --stat
+ 
+4.12 增加远程定义
+# 增加远程定义（用于push/pull/fetch）
+git remote add origin git+ssh://git@192.168.53.168/VT.git
+
+4.13 branch
+# 显示本地分支
+git branch
+
+# 显示包含提交50089的分支
+git branch --contains 50089
+
+# 显示所有分支
+git branch -a
+
+# 显示所有原创分支
+git branch -r
+
+# 显示所有已合并到当前分支的分支
+git branch --merged
+
+# 显示所有未合并到当前分支的分支
+git branch --no-merged
+
+# 本地分支改名
+git branch -m master master_copy
+
+# 删除分支hotfixes/BJVEP933（本分支修改已合并到其他分支）
+git branch -d hotfixes/BJVEP933 
+
+# 强制删除分支hotfixes/BJVEP933
+git branch -D hotfixes/BJVEP933 
+
+4.14 checkout
+# 从当前分支创建新分支master_copy并检出
+git checkout -b master_copy
+
+# 上面的完整版
+git checkout -b master master_copy
+
+# 检出已存在的features/performance分支
+git checkout features/performance
+
+# 检出远程分支hotfixes/BJVEP933并创建本地跟踪分支
+git checkout --track hotfixes/BJVEP933
+
+# 检出版本v2.0
+git checkout v2.0
+
+# 从远程分支develop创建新本地分支devel并检出
+git checkout -b devel origin/develop
+
+# 检出head版本的README文件（可用于修改错误回退）
+git checkout -- README
+
+4.15 mv
+# 重命名文件README为README2
+git mv README README2 
+
+4.16 版本回退
+# 将当前版本重置为HEAD（通常用于merge失败回退）
+git reset --hard HEAD
+git rebase
+
+4.17 其它
+# 列出git index包含的文件
+git ls-files
+
+# 图示当前分支历史
+git show-branch
+
+# 图示所有分支历史
+git show-branch --all
+
+# 显示提交历史对应的文件修改
+git whatchanged
+
+# 撤销提交dfb02e6e4f2f7b573337763e5c0013802e392818
+git revert dfb02e6e4f2f7b573337763e5c0013802e392818
+
+# 内部命令：显示某个git对象
+git ls-tree HEAD
+
+# 内部命令：显示某个ref对于的SHA1 HASH
+git rev-parse v2.0
+
+# 显示所有提交，包括孤立节点
+git reflog
+git show HEAD@{5}
+
+# 显示master分支昨天的状态
+git show master@{yesterday}
+
+# 图示提交日志
+git log --pretty=format:'%h %s' --graph                   
+git show HEAD~3
+git show -s --pretty=raw 2be7fcb476
+
+# 暂存当前修改，将所有至为HEAD状态
+git stash
+
+# 查看所有暂存
+git stash list
+
+# 参考第一次暂存
+git stash show -p stash@{0}
+
+# 应用第一次暂存
+git stash apply stash@{0}
+
+# 文件中搜索文本“delete from”
+git grep "delete from"                                    
+git grep -e '#define' --and -e SORT_DIRENT
+git gc
+git fsck
+
+第5章 分支
+5.1 分支类别
+项目中长期存在的两个分支： 
+1)	master：主分支，负责记录上线版本的迭代，该分支代码与线上代码是完全一致的。
+2)	develop：开发分支，该分支记录相对稳定的版本，所有的feature分支和bugfix分支都从该分支创建。
+3)	其它分支为短期分支，其完成功能开发之后需要删除
+
+短期分支：
+1)	feature/*：特性（功能）分支，用于开发新的功能，不同的功能创建不同的功能分支，功能分支开发完成并自测通过之后，需要合并到 develop 分支，之后删除该分支。
+2)	bugfix/*：bug修复分支，用于修复不紧急的bug，普通bug均需要创建bugfix分支开发，开发完成自测没问题后合并到 develop 分支后，删除该分支。
+3)	release/*：发布分支，用于代码上线准备，该分支从develop分支创建，创建之后由测试同学发布到测试环境进行测试，测试过程中发现bug需要开发人员在该release分支上进行bug修复，所有bug修复完后，在上线之前，需要合并该release分支到master分支和develop分支。
+4)	hotfix/*：紧急bug修复分支，该分支只有在紧急情况下使用，从master分支创建，用于紧急修复线上bug，修复完成后，需要合并该分支到master分支以便上线，同时需要再合并到develop分支。
+
+5.2 分支命名规范
+特性（功能）分支，功能分支的分支名称应该为能够准确描述该功能的英文简要表述。
+feature/分支名称
+例如，开发的功能为 新增商品到物料库，则可以创建名称为 feature/material-add的分支。
+
+bug修复分支、紧急bug修复分支，bug修复分支的分支名称可以为Jira中bug代码或者是描述该bug的英文简称
+bugfix/分支名称
+hotfix/分支名称
+比如，修复的bug在jira中代号为MATERIAL-1，则可以创建一个名为bugfix/MATERIAL-1的分支。
+
+release分支
+release分支为预发布分支，命名为本次发布的主要功能英文简称
+release/分支名称
+比如，本次上线物料库新增的功能，则分支名称可以为release/material-add。
+
+5.3 分支管理
+
+# 查看当前分支，刚刚初始化的版本库默认在master分支上
+git branch
+
+# 新建一个名为branch的分支
+git branch branch
+
+# 切换分支，切换到branch分支
+git checkout branch
+
+# 创建分支与切换分支可以简写为一个命令
+gti checkout -b branch
+
+# 合并分支，将branch的分支文件合并到当前分支上，包含一个自动的commit
+git merge branch
+
+# 合并分支，取消自动commit
+git merge --no-commit branch
+
+# 合并远程master分支至当前分支
+git merge origin/master
+
+# 删除分支，删除branch分支
+git branch -d branch
+
+5.4 从一个分支cherry-pick多个commit
+场景：在branch1开发，进行多个提交，这是切换到branch2，想把之前branch1分支提交的commit都【复制】过来，怎么办？
+
+首先切换到branch1分支，然后查看提交历史记录，也可以用sourceTree查看，也可以用命令git log。
+
+cherry-pick用法
+单个commit只需要git cherry-pick commitid
+多个commit 只需要git cherry-pick commitid1..commitid100
+注意，不包含第一个commitid ， 即  git cherry-pick (commitid1..commitid100]
+
+# 合并提交ff44785404a8e的修改
+git cherry-pick ff44785404a8e
+
+5.5 冲突
+有时候远程版本库和本地版本库进行merge的时候，你和你的同事可能同事修改了同一个文件的同一个位置，这就会出现冲突。
+
+出现冲突怎么办，当然是解决冲突。解决冲突你可以自己一个个手动去解决，当然你也可以使用一些工具，比如下图使用vscode来解决冲突。
+
+可以通过git status查看哪些文件出现了冲突，通过编辑器将所有冲突解决后就可以进行提交了。
+5.6 gitflow
+然后 git flow 提供了套命令行工具来更加轻松地去做这些代码合并的事情。
+
+# 初始化 git flow 分支模型
+git flow init 
+
+# 开始一个功能分支
+git flow feature start [NAME]
+
+# 将功能分支合并进 develop
+git flow feature finish [NAME]
+
+# 开始一个热修复分支
+git flow hotfix start [NAME]
+
+# 将补丁合并进 develop 和 master
+git flow hotfix finish [NAME]
+
+# 发布一个新版本，打 tag
+git flow release [NAME]
+
+
+5.7 最佳实践
+http://www.open-open.com/lib/view/open1451353135339.html
+
