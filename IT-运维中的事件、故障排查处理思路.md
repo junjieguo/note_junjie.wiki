@@ -203,5 +203,3 @@
 4、智能化事件处理
 
 处理方法如下图（详细的智能化涉及监控、规则引擎、配置工具、CMDB、应用配置库等模块协同工作）
-
-https://mmbiz.qpic.cn/mmbiz_png/icdBCpcEToI9hPURkdZgrZeh5O9ibhQJAxqFBkh07KT1E4jzyyEJ1E1xZBEEQroVlPmewb1ficxWj2xowialyCJWOg/640?wx_fmt=png&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1
