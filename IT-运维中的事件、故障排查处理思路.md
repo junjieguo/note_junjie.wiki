@@ -1,4 +1,4 @@
-![640.png](https://github.com/junjieguo/note_junjie/blob/master/640.png)在讲解事件、故障处理思路前，先讲一个故障场景（以呼叫中心系统作为一例子）：
+在讲解事件、故障处理思路前，先讲一个故障场景（以呼叫中心系统作为一例子）：
 
 业务人员反映呼叫中心系统运行缓慢，部份电话在自助语言环节系统处理超时，话务转人工座席，人工座席出现爆线情况。
 
@@ -203,3 +203,6 @@
 4、智能化事件处理
 
 处理方法如下图（详细的智能化涉及监控、规则引擎、配置工具、CMDB、应用配置库等模块协同工作）
+![640.png](https://github.com/junjieguo/note_junjie/blob/master/640.png)
+
+参考：https://mp.weixin.qq.com/s?__biz=MjM5NTk0MTM1Mw==&mid=2650647768&idx=3&sn=d64385461515a3b0a70402d604226fd9&chksm=bef9d25e898e5b48313dc95f574f6969ac002322e06ce29ace7defc9792ad0f0bcbd1e78006f&mpshare=1&scene=1&srcid=1012VQzMn66rHQUc3AVXhhqT&sharer_sharetime=1602514795532&sharer_shareid=7ee85c689a25bc972356fccd56f6a4b1&key=6de4ce43f3b963799b272868815e4bd00cc63370a81d0f1f861a7cbb69042a234450b07d8851b1729077d63933b1abc2992d6b34c37a4bd329b236210c3954e117a0640278f13a02ba30bdffbab19d1b3afa96ae6539e8d24c8bec3902a45f95d25005e34f645f5ae50ede52fed6d5e8c358d326c9c217be072224b9efb9e42c&ascene=1&uin=Nzk1NDc1ODU%3D&devicetype=Windows+10+x64&version=6300002f&lang=zh_CN&exportkey=A82YUMC2ctTBYvVP9aGUxRw%3D&pass_ticket=f8knD3Ndu5UYEyhT4ed4a1Uj8X%2BBDlUwpBaBZhq3m%2BwEIwT6E7aO%2FXYGnTS8TDHN&wx_header=0
